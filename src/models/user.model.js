@@ -51,9 +51,9 @@ const userSchema= new Schema(
 )
 
 userSchema.pre("save",async function(next){
-    if(!ismodified("password")) return next() //ismodified is available to check  whether a specified field is modified or not 
-    this.password=bcrypt(this.password)
-    next()
+    if(!this.isModified("password")) return; //isModified is available to check  whether a specified field is modified or not 
+    this.password=await bcrypt.hash(this.password,10)
+    
 });
 
 //userSchema.methods is a mongoose feature which allows us to use diff methods and we can also create our own methods.

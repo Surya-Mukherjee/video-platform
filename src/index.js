@@ -22,7 +22,7 @@ connectDB()
 })
 
 
-
+console.log("cwd",process.cwd())
 
 
 

@@ -14,15 +14,18 @@ const registerUser = asyncHandler( async (req,res) =>{
    //check from response
    // remove password and refresh token field from response
    //return response
-   const {fullname,email,userName}=req.body
+   const {fullname,email,userName,password}=req.body
    console.log("email:",email);
+
+   console.log("body:",req.body);
+   
    
     if([fullname,email,userName].some((fields)=> 
     fields?.trim()==="")){
         throw new apiErrors(400,"fullname is required");
     }
 
-    const registeredUser= User.findOne({
+    const registeredUser= await User.findOne({
         $or:[{userName},{email}]}
     )
     if(registeredUser){
@@ -30,12 +33,21 @@ const registerUser = asyncHandler( async (req,res) =>{
     }
 
    const avatarLocalPath= req.files?.avatar[0]?.path
-   const coverImage=req.files?.coverImage[0]?.path
-    console.log(req.files)
-    if(!avatarLocalPath) throw new apiErrors(400,"avatar is required");
+//    const coverImage=req.files?.coverImage[0]?.path
 
+  let coverImage;
+    if (req.files && Array.isArray(req.files.coverImage) && req.files.coverImage.length >0) {
+         coverImage=req.files.coverImage[0].path;
+    }
+    console.log("for curiosity:",req.files)
+    if(!avatarLocalPath) throw new apiErrors(400,"avatar is required");
+    console.log("path:",avatarLocalPath)
     const avatar = await uploadtoCloudnary(avatarLocalPath);
-    const Image =await uploadtoCloudnary(coverImage);
+    
+    let Image
+    if(coverImage){
+      Image =await uploadtoCloudnary(coverImage);
+    }
     if(!avatar) throw new apiErrors(400,"upload failed");
 
 
@@ -61,6 +73,7 @@ const registerUser = asyncHandler( async (req,res) =>{
         
     )
 })
+
 
 export {
     registerUser,
