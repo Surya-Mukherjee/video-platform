@@ -7,7 +7,7 @@ const asyncHandler=(requestHandling)=>{
 
 
 
-export {asyncHandling}
+export {asyncHandler}
 
 
 //try-catch method
