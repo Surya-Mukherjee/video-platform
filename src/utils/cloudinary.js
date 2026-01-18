@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
-import fs from fs
+import fs from "fs"
 
 
  cloudinary.config({ 
@@ -15,10 +15,12 @@ import fs from fs
             const response= await cloudinary.uploader.upload(localpath,{
                 resource_type:auto
             })
-            console.log("file uploaded successfully:",response.url)
+            console.log("file uploaded successfully:",response)
             return response
         } catch (error) {
             fs.unlinkSync(localpath)// to remove the localpath in case the file uploading fails 
-            
+            return null
         }
     }
+
+    export {uploadtoCloudnary}
