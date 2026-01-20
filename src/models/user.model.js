@@ -57,7 +57,7 @@ userSchema.pre("save",async function(next){
 });
 
 //userSchema.methods is a mongoose feature which allows us to use diff methods and we can also create our own methods.
-userSchema.methods.ispasswordCorrect=async function(password){
+userSchema.methods.isPasswordCorrect=async function(password){
      return await bcrypt.compare(password,this.password) //here this.password is  the encrypted pass 
 }
 
@@ -76,7 +76,7 @@ userSchema.methods.accessTokenGenerator= function(){
   )
 }
 // to generate refresh token
-userSchema.methods.accessTokenGenerator= function(){
+userSchema.methods.refreshTokenGenerator= function(){
   return jwt.sign(
     {
         _id:this._id       // refresh token do not require many payloads it can do the job just by using id 
